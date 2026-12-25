@@ -1,2 +1,22 @@
-# neon-battery-widget
-Transparent, draggable neon battery widget for Windows
+# Neon Battery Widget
+
+A small Windows desktop battery widget with a transparent background, large cyan neon text, drag-to-move, and a resize handle. It stays off the taskbar and updates battery status every 30 seconds to avoid frequent polling.
+
+Right-click the widget to toggle **Keep on top** or exit. Drag the lower-right corner to resize it.
+
+## Download
+
+Get the latest Windows installer from the [Releases page](https://github.com/srbhswaraj-pixel/neon-battery-widget/releases/latest). The installer adds an entry to Windows Installed Apps so the widget can be removed normally.
+
+## Build the Windows installer
+
+On Windows, install the .NET 10 SDK and Inno Setup 6, then run:
+
+```powershell
+dotnet publish NeonBatteryWidget.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o publish
+& "$env:ProgramFiles(x86)\Inno Setup 6\ISCC.exe" installer\NeonBatteryWidget.iss
+```
+
+The installable and uninstallable `dist\NeonBatteryWidget-Setup.exe` is created by Inno Setup. The GitHub Actions workflow performs the same build and publishes the installer as an artifact.
+
+The installer currently targets 64-bit Windows. The app uses the built-in Windows battery status API and has no external runtime or package dependencies.
