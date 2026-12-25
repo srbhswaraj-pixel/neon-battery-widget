@@ -8,10 +8,23 @@ namespace NeonBatteryWidget;
 public partial class MainWindow : Window
 {
     private readonly DispatcherTimer _batteryTimer;
+    private readonly DispatcherTimer _clockTimer;
 
     public MainWindow()
     {
         InitializeComponent();
+        UpdateClock();
+        _clockTimer = new DispatcherTimer
+        {
+            Interval = TimeUntilNextMinute()
+        };
+        _clockTimer.Tick += (_, _) =>
+        {
+            UpdateClock();
+            _clockTimer.Interval = TimeSpan.FromMinutes(1);
+        };
+        _clockTimer.Start();
+
         _batteryTimer = new DispatcherTimer
         {
             Interval = TimeSpan.FromSeconds(30)
@@ -19,6 +32,19 @@ public partial class MainWindow : Window
         _batteryTimer.Tick += (_, _) => UpdateBatteryStatus();
         UpdateBatteryStatus();
         _batteryTimer.Start();
+    }
+
+    private void UpdateClock()
+    {
+        ClockText.Text = DateTime.Now.ToString("HH:mm");
+    }
+
+    private static TimeSpan TimeUntilNextMinute()
+    {
+        var now = DateTime.Now;
+        return TimeSpan.FromMinutes(1)
+            - TimeSpan.FromSeconds(now.Second)
+            - TimeSpan.FromMilliseconds(now.Millisecond);
     }
 
     private void UpdateBatteryStatus()
@@ -66,6 +92,7 @@ public partial class MainWindow : Window
 
     private void ExitMenuItem_Click(object sender, RoutedEventArgs e)
     {
+        _clockTimer.Stop();
         _batteryTimer.Stop();
         Close();
     }

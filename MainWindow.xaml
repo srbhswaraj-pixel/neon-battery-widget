@@ -22,6 +22,22 @@
     <Grid Background="Transparent">
         <Viewbox Stretch="Uniform" Margin="22,12,22,14">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock x:Name="ClockText"
+                           Text="00:00"
+                           Foreground="#B8FBFF"
+                           FontFamily="Segoe UI"
+                           FontSize="30"
+                           FontWeight="SemiBold"
+                           TextAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,-5">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#00E5FF"
+                                          BlurRadius="8"
+                                          ShadowDepth="0"
+                                          Opacity="0.8" />
+                    </TextBlock.Effect>
+                </TextBlock>
                 <TextBlock x:Name="BatteryPercentText"
                            Text="--%"
                            Foreground="#70F7FF"

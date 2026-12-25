@@ -1,19 +1,19 @@
 # Neon Battery Widget
 
-A small Windows desktop battery widget with a transparent background, large cyan neon text, drag-to-move, and a resize handle. It stays off the taskbar and updates battery status every 30 seconds to avoid frequent polling.
+A small Windows desktop battery widget with a transparent background, readable 24-hour clock and large cyan neon battery text, drag-to-move, and a resize handle. It stays off the taskbar and updates battery status every 30 seconds to avoid frequent polling.
 
 The widget is not set to stay on top of other apps. Right-click it to exit. Drag the lower-right corner to resize it.
 
 ## Download
 
-Download `NeonBatteryWidget-v1.0.1.exe` or `NeonBatteryWidget-Windows-x64-v1.0.1.zip` from the [Releases page](https://github.com/srbhswaraj-pixel/neon-battery-widget/releases/latest). The executable is self-contained and can be run directly. If using the ZIP, extract it first and run the EXE.
+Download `NeonBatteryWidget-v1.0.2.exe` or `NeonBatteryWidget-Windows-x64-v1.0.2.zip` from the [Releases page](https://github.com/srbhswaraj-pixel/neon-battery-widget/releases/latest). The executable is self-contained and can be run directly. If using the ZIP, extract it first and run the EXE.
 
 ## Build the Windows installer
 
 On Windows, install the .NET 10 SDK and Inno Setup 6, then run:
 
 ```powershell
-dotnet publish NeonBatteryWidget.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:IncludeAllContentForSelfExtract=true -o publish
+dotnet publish NeonBatteryWidget.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
 & "$env:ProgramFiles(x86)\Inno Setup 6\ISCC.exe" installer\NeonBatteryWidget.iss
 ```
 
