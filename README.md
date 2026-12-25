@@ -6,7 +6,7 @@ Right-click the widget to toggle **Keep on top** or exit. Drag the lower-right c
 
 ## Download
 
-Get the latest Windows installer from the [Releases page](https://github.com/srbhswaraj-pixel/neon-battery-widget/releases/latest). The installer adds an entry to Windows Installed Apps so the widget can be removed normally.
+Download `NeonBatteryWidget-Windows-x64.zip` from the [Releases page](https://github.com/srbhswaraj-pixel/neon-battery-widget/releases/latest). Extract the whole ZIP to a folder, then run `NeonBatteryWidget.exe` from that folder. Keep the DLL files beside the executable; they are required to run the WPF app.
 
 ## Build the Windows installer
 
