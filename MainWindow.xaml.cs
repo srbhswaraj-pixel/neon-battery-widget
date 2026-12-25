@@ -64,11 +64,6 @@ public partial class MainWindow : Window
         Height = Math.Max(MinHeight, ActualHeight + e.VerticalChange);
     }
 
-    private void KeepOnTopMenuItem_Click(object sender, RoutedEventArgs e)
-    {
-        Topmost = KeepOnTopMenuItem.IsChecked;
-    }
-
     private void ExitMenuItem_Click(object sender, RoutedEventArgs e)
     {
         _batteryTimer.Stop();

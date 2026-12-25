@@ -12,16 +12,10 @@
         AllowsTransparency="True"
         Background="Transparent"
         ShowInTaskbar="False"
-        Topmost="True"
+        Topmost="False"
         MouseLeftButtonDown="Window_MouseLeftButtonDown">
     <Window.ContextMenu>
         <ContextMenu>
-            <MenuItem x:Name="KeepOnTopMenuItem"
-                      Header="Keep on top"
-                      IsCheckable="True"
-                      IsChecked="True"
-                      Click="KeepOnTopMenuItem_Click" />
-            <Separator />
             <MenuItem Header="Exit" Click="ExitMenuItem_Click" />
         </ContextMenu>
     </Window.ContextMenu>
